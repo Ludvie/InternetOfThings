@@ -1,0 +1,267 @@
+{
+  "version": 1,
+  "author": "Kelompok RainGuard",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "wokwi-esp32-devkit-v1",
+      "id": "esp",
+      "top": 0,
+      "left": 0,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-photoresistor-sensor",
+      "id": "ldr1",
+      "top": -110,
+      "left": -260,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-potentiometer",
+      "id": "potRain",
+      "top": 80,
+      "left": -260,
+      "attrs": {
+        "value": "300"
+      }
+    },
+    {
+      "type": "wokwi-dht22",
+      "id": "dht1",
+      "top": -100,
+      "left": -40,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-bmp280",
+      "id": "bmp1",
+      "top": -100,
+      "left": 170,
+      "attrs": {}
+    },
+    {
+      "type": "board-ssd1306",
+      "id": "oled1",
+      "top": 90,
+      "left": 170,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-led",
+      "id": "ledRain",
+      "top": 220,
+      "left": -180,
+      "attrs": {
+        "color": "red"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "rLed",
+      "top": 250,
+      "left": -180,
+      "attrs": {
+        "value": "220"
+      }
+    },
+    {
+      "type": "wokwi-buzzer",
+      "id": "buzz1",
+      "top": 220,
+      "left": -60,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-led",
+      "id": "ledPwm",
+      "top": 220,
+      "left": 70,
+      "attrs": {
+        "color": "blue"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "rPwm",
+      "top": 250,
+      "left": 70,
+      "attrs": {
+        "value": "220"
+      }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btnWake",
+      "top": 340,
+      "left": 170,
+      "attrs": {
+        "color": "yellow"
+      }
+    }
+  ],
+  "connections": [
+    [
+      "ldr1:VCC",
+      "esp:3V3",
+      "red",
+      []
+    ],
+    [
+      "ldr1:GND",
+      "esp:GND.1",
+      "black",
+      []
+    ],
+    [
+      "ldr1:AO",
+      "esp:D34",
+      "purple",
+      []
+    ],
+    [
+      "potRain:VCC",
+      "esp:3V3",
+      "red",
+      []
+    ],
+    [
+      "potRain:GND",
+      "esp:GND.1",
+      "black",
+      []
+    ],
+    [
+      "potRain:SIG",
+      "esp:D35",
+      "purple",
+      []
+    ],
+    [
+      "dht1:VCC",
+      "esp:3V3",
+      "red",
+      []
+    ],
+    [
+      "dht1:GND",
+      "esp:GND.1",
+      "black",
+      []
+    ],
+    [
+      "dht1:SDA",
+      "esp:D4",
+      "blue",
+      []
+    ],
+    [
+      "bmp1:VCC",
+      "esp:3V3",
+      "red",
+      []
+    ],
+    [
+      "bmp1:GND",
+      "esp:GND.1",
+      "black",
+      []
+    ],
+    [
+      "bmp1:SDA",
+      "esp:D21",
+      "blue",
+      []
+    ],
+    [
+      "bmp1:SCL",
+      "esp:D22",
+      "green",
+      []
+    ],
+    [
+      "oled1:VCC",
+      "esp:3V3",
+      "red",
+      []
+    ],
+    [
+      "oled1:GND",
+      "esp:GND.1",
+      "black",
+      []
+    ],
+    [
+      "oled1:SDA",
+      "esp:D21",
+      "blue",
+      []
+    ],
+    [
+      "oled1:SCL",
+      "esp:D22",
+      "green",
+      []
+    ],
+    [
+      "esp:D26",
+      "rLed:1",
+      "orange",
+      []
+    ],
+    [
+      "rLed:2",
+      "ledRain:A",
+      "orange",
+      []
+    ],
+    [
+      "ledRain:C",
+      "esp:GND.2",
+      "black",
+      []
+    ],
+    [
+      "esp:D27",
+      "buzz1:1",
+      "green",
+      []
+    ],
+    [
+      "buzz1:2",
+      "esp:GND.2",
+      "black",
+      []
+    ],
+    [
+      "esp:D18",
+      "rPwm:1",
+      "cyan",
+      []
+    ],
+    [
+      "rPwm:2",
+      "ledPwm:A",
+      "cyan",
+      []
+    ],
+    [
+      "ledPwm:C",
+      "esp:GND.2",
+      "black",
+      []
+    ],
+    [
+      "btnWake:1.l",
+      "esp:D15",
+      "gold",
+      []
+    ],
+    [
+      "btnWake:2.l",
+      "esp:GND.2",
+      "black",
+      []
+    ]
+  ]
+}
